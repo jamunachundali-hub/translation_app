@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceFlow | Real-time AI Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>VoiceFlow</h1>
+            <p class="subtitle">Seamless English-Finnish Voice Translation</p>
+        </header>
+
+        <main class="translator-card">
+            <div class="controls">
+                <div class="toggle-group">
+                    <span id="label-en" class="toggle-label active">English</span>
+                    <label class="switch">
+                        <input type="checkbox" id="direction-toggle">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="label-fi" class="toggle-label">Finnish</span>
+                </div>
+                <div class="status-indicator">
+                    <div id="status-dot" class="dot"></div>
+                    <span id="status-text">Standby</span>
+                </div>
+            </div>
+
+            <div class="text-areas">
+                <div class="area">
+                    <label id="input-lang-label">Input (English)</label>
+                    <div id="input-display" class="display-box">Speak to translate...</div>
+                </div>
+                <div class="area">
+                    <label id="output-lang-label">Output (Finnish)</label>
+                    <div id="output-display" class="display-box interim">Translation will appear here...</div>
+                </div>
+            </div>
+
+            <button id="listen-btn" class="listen-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                </svg>
+                <span>Start Listening</span>
+            </button>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
