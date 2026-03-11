@@ -1,6 +1,6 @@
-# VoiceFlow | Real-time AI Translator
+# Suomen Kieli | Real-time AI Translator
 
-VoiceFlow is a premium, web-based voice translation application designed for seamless bidirectional communication between English and Finnish. It leverages modern browser technologies to provide a fluid, real-time translation experience with a stunning glassmorphic interface.
+Suomen Kieli is a premium, web-based voice translation application designed for seamless bidirectional communication between English and Finnish. It leverages modern browser technologies to provide a fluid, real-time translation experience with a stunning glassmorphic interface.
 
 ## 🚀 Features
 
