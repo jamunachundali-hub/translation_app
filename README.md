@@ -4,6 +4,7 @@ Suomen Kieli is a premium, web-based voice translation application designed for 
 
 ## 🚀 Features
 
+- **Live Video Subtitles**: Integrated camera feed with real-time translation subtitles displayed directly over the video, perfect for video calls or vlogging scenarios.
 - **Real-time Voice Recognition**: Powered by the Web Speech API for high-accuracy speech-to-text.
 - **Bidirectional Translation**: Easily toggle between English-to-Finnish and Finnish-to-English modes.
 - **AI-Powered Translations**: Utilizes the MyMemory API to deliver reliable and context-aware translations.

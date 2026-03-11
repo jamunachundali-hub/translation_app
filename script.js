@@ -8,6 +8,8 @@ const labelEn = document.getElementById('label-en');
 const labelFi = document.getElementById('label-fi');
 const inputLangLabel = document.getElementById('input-lang-label');
 const outputLangLabel = document.getElementById('output-lang-label');
+const liveVideo = document.getElementById('live-video');
+const subtitleText = document.getElementById('subtitle-text');
 
 let isListening = false;
 let recognition;
@@ -22,10 +24,26 @@ if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
     alert('Speech Recognition is not supported in this browser. Please use Chrome or Edge.');
 }
 
+// Camera Logic
+async function initCamera() {
+    try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false
+        });
+        liveVideo.srcObject = stream;
+    } catch (error) {
+        console.error('Camera access error:', error);
+        subtitleText.textContent = 'Camera access denied. Video feed unavailable.';
+    }
+}
+
+initCamera();
+
 // Direction Logic
 function updateDirection() {
     const isEnToFi = !directionToggle.checked;
-    
+
     if (isEnToFi) {
         labelEn.classList.add('active');
         labelFi.classList.remove('active');
@@ -52,14 +70,16 @@ directionToggle.addEventListener('change', () => {
 // Translation Logic
 async function translateText(text, from, to) {
     if (!text.trim()) return;
-    
+
     try {
         const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`;
         const response = await fetch(url);
         const data = await response.json();
-        
+
         if (data.responseData) {
-            outputDisplay.textContent = data.responseData.translatedText;
+            const translatedText = data.responseData.translatedText;
+            outputDisplay.textContent = translatedText;
+            subtitleText.textContent = translatedText;
             outputDisplay.classList.remove('interim');
         }
     } catch (error) {
@@ -89,6 +109,7 @@ recognition.onresult = (event) => {
     } else if (interimTranscript) {
         inputDisplay.textContent = interimTranscript;
         outputDisplay.textContent = 'Translating...';
+        subtitleText.textContent = '...';
         outputDisplay.classList.add('interim');
     }
 };
